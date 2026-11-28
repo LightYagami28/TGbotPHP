@@ -124,10 +124,9 @@ class FileCache implements CacheInterface
     #[\Override]
     public function flush(): void
     {
-        SafeFileRemover::remove(
-            [...$this->files(self::ENTRY_SUFFIX), ...$this->files('.lock'), ...$this->files('.tmp')],
-            $this->directory,
-        );
+        // Never unlink lock files: flock() protects an inode, not its pathname.
+        // A concurrent writer could otherwise lock a new inode at the same path.
+        SafeFileRemover::remove($this->files(self::ENTRY_SUFFIX), $this->directory);
     }
 
     #[\Override]
