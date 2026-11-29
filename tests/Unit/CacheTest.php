@@ -138,6 +138,21 @@ final class CacheTest extends TestCase
         self::assertSame(200, $cache->get('shared-counter'));
     }
 
+    public function testFlushKeepsStripeLockFiles(): void
+    {
+        $key = 'flush-keeps-lock';
+        $cache = new FileCache(self::$directory);
+        $cache->put($key, 'value');
+        $lock = self::$directory . '/' . substr(hash('sha256', $key), 0, 2) . '.lock';
+
+        self::assertFileExists($lock);
+
+        $cache->flush();
+
+        self::assertFalse($cache->has($key));
+        self::assertFileExists($lock);
+    }
+
     public function testFileCachePersistsAcrossInstances(): void
     {
         (new FileCache(self::$directory))->put('shared', 'value', 60);
