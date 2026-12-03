@@ -48,15 +48,19 @@
           "docs/testing",
           "wiki/Testing",
           "wiki/Troubleshooting",
-          "wiki/FAQ"
+          "wiki/FAQ",
+          "FAQ"
         ]
       },
       {
         "group": "Project",
         "pages": [
           "docs/architecture",
+          "ARCHITECTURE",
           "docs/development",
+          "docs/codacy-review",
           "ROADMAP",
+          "NOTICE",
           "wiki/Upgrading-from-2.x",
           "wiki/Changelog"
         ]

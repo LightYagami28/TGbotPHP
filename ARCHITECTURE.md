@@ -1,3 +1,8 @@
+---
+title: "Architecture overview"
+description: "The layers of TGbotPHP, from the facade to the I/O boundary, and the components of each level."
+---
+
 # Architettura
 
 L'indice della documentazione è in [docs/architecture.md](docs/architecture.md),

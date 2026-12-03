@@ -5,14 +5,15 @@ description: "Note legali, titolarità, licenza e riferimenti alla Telegram Bot 
 
 # NOTICE — Note legali e licenze
 
-L'indice della documentazione è in [docs/README.md](docs/README.md),
+L'indice della documentazione è in [index.md](index.md),
 il piano di lavoro in [ROADMAP.md](ROADMAP.md).
 
 ## 1. Titolarità del software
 
 - **Autore e manutentore**: Alessandro Maule (Light Yagami).
 **Licenza**: Apache License,
-- Version 2.0. Il testo integrale è in [LICENSE](LICENSE). La
+- Version 2.0. Il testo integrale è in
+  [LICENSE](https://github.com/LightYagami28/TGbotPHP/blob/main/LICENSE). La
   licenza dichiarata in `composer.json` è `Apache-2.0`.
 
 ## 2. Riferimenti alla Telegram Bot API
