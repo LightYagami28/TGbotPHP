@@ -1,5 +1,6 @@
 ---
-titolo: Revisione finding Codacy
+title: "Codacy review"
+description: "The Codacy findings for TGbotPHP, with the counts and the false positives demonstrated for each rule."
 aggiornato: 2026-11-22
 ---
 
