@@ -340,8 +340,14 @@ final class CacheTest extends TestCase
 
         $entries = scandir(self::$directory);
         $entries = $entries === false ? [] : array_values(array_diff($entries, ['.', '..']));
-        $cacheFiles = array_values(array_filter($entries, static fn(string $name): bool => str_ends_with($name, '.cache')));
-        $lockFiles = array_values(array_filter($entries, static fn(string $name): bool => str_ends_with($name, '.lock')));
+        $cacheFiles = array_values(array_filter(
+            $entries,
+            static fn(string $name): bool => str_ends_with($name, '.cache'),
+        ));
+        $lockFiles = array_values(array_filter(
+            $entries,
+            static fn(string $name): bool => str_ends_with($name, '.lock'),
+        ));
 
         self::assertSame([], $cacheFiles);
         self::assertNotSame([], $lockFiles);
@@ -364,7 +370,10 @@ final class CacheTest extends TestCase
             $cache->flush();
             $entries = scandir($directory);
             $entries = $entries === false ? [] : array_values(array_diff($entries, ['.', '..']));
-            $cacheFiles = array_values(array_filter($entries, static fn(string $name): bool => str_ends_with($name, '.cache')));
+            $cacheFiles = array_values(array_filter(
+                $entries,
+                static fn(string $name): bool => str_ends_with($name, '.cache'),
+            ));
             self::assertSame([], $cacheFiles);
         } finally {
             $left = scandir($directory);
