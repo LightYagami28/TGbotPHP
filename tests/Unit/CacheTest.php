@@ -331,7 +331,7 @@ final class CacheTest extends TestCase
         self::assertNull($sessions->getSession($id));
     }
 
-    public function testFlushRemovesCacheAndLockFiles(): void
+    public function testFlushRemovesCacheEntriesAndKeepsLockFiles(): void
     {
         $cache = new FileCache(self::$directory);
         $cache->put('flush-me', 'v');
@@ -339,7 +339,18 @@ final class CacheTest extends TestCase
         $cache->flush();
 
         $entries = scandir(self::$directory);
-        self::assertSame([], array_values(array_diff($entries === false ? [] : $entries, ['.', '..'])));
+        $entries = $entries === false ? [] : array_values(array_diff($entries, ['.', '..']));
+        $cacheFiles = array_values(array_filter(
+            $entries,
+            static fn(string $name): bool => str_ends_with($name, '.cache'),
+        ));
+        $lockFiles = array_values(array_filter(
+            $entries,
+            static fn(string $name): bool => str_ends_with($name, '.lock'),
+        ));
+
+        self::assertSame([], $cacheFiles);
+        self::assertNotSame([], $lockFiles);
     }
 
     public function testFileCacheWorksWhenTheDirectoryNameContainsGlobMetacharacters(): void
@@ -358,7 +369,12 @@ final class CacheTest extends TestCase
             $cache->update('fresh', static fn(mixed $value): mixed => $value);
             $cache->flush();
             $entries = scandir($directory);
-            self::assertSame([], array_values(array_diff($entries === false ? [] : $entries, ['.', '..'])));
+            $entries = $entries === false ? [] : array_values(array_diff($entries, ['.', '..']));
+            $cacheFiles = array_values(array_filter(
+                $entries,
+                static fn(string $name): bool => str_ends_with($name, '.cache'),
+            ));
+            self::assertSame([], $cacheFiles);
         } finally {
             $left = scandir($directory);
             if (is_array($left)) {
